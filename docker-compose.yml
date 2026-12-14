@@ -1,0 +1,44 @@
+version: '3.3'
+
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: kpd_db
+    restart: always
+    env_file: ./backend/.env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    networks:
+      - kpd-network
+
+  backend:
+    build: ./backend
+    container_name: kpd_backend
+    restart: always
+    env_file: ./backend/.env
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+    networks:
+      - kpd-network
+
+  frontend:
+    build: ./frontend
+    container_name: kpd_frontend
+    restart: always
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - kpd-network
+
+volumes:
+  pgdata:
+
+networks:
+  kpd-network:
+    driver: bridge
