@@ -1,4 +1,4 @@
-export const URL = "http://81.26.185.213:4000";
+export const URL = "https://vacheslav-kpd-api.nomorepartiessite.ru";
 
 export const MINIMUM_PASSWORD_LENGTH = 3;
 export const MINIMUM_USERNAME_LENGTH = 3;
@@ -26,3 +26,4 @@ export const makeRightDeclension = (count, txt, cases = [2, 0, 1, 1, 1, 2]) =>
   ];
 
 export const priceArr = [100, 300, 500, 1000, 3000];
+
